@@ -196,10 +196,12 @@ st.markdown("""
     <div class="hero-badge">🛡️ Free Assessment Tool — No Login Required</div>
     <h1>AI Governance Readiness Checker</h1>
     <p>Answer 12 questions about your organization's AI governance posture. Get an instant score, 
-    gap analysis, and a Claude AI-powered remediation recommendation — built on the responsible AI 
-    framework used in healthcare contact center modernization.</p>
+    gap analysis, and a Claude AI-powered remediation recommendation — an independent educational demonstration of governance questions.</p>
 </div>
 """, unsafe_allow_html=True)
+
+st.warning("Public demonstration: use fictional organization types and questionnaire answers only. Do not disclose real security gaps, employer or client information, patient or student records, credentials, or internal operational details.")
+st.info("External processing: when configured, generating an AI recommendation sends organization type, questionnaire answers, domain scores, overall score, and verdict to Anthropic. Hosting/provider retention and logging are not verified by this application.")
 
 # ── Questions ─────────────────────────────────────────────
 DOMAINS = {
@@ -259,7 +261,7 @@ OPTION_SHORT = {"Yes — fully in place": "Yes", "Partially — in progress": "P
 
 # ── Assessment form ───────────────────────────────────────
 st.markdown('<div style="color:#FFFFFF;font-size:18px;font-weight:700;margin:20px 0 16px 0;padding-bottom:8px;border-bottom:2px solid #0D7680">📋 Assessment Questions</div>', unsafe_allow_html=True)
-st.markdown('<div style="color:#6B7280;font-size:13px;margin-bottom:20px">Answer honestly based on your current state — not your aspirational state. Partial credit is given for in-progress items.</div>', unsafe_allow_html=True)
+st.markdown('<div style="color:#6B7280;font-size:13px;margin-bottom:20px">Select answers for a fictional scenario. Scores reflect selected responses, not independently verified control effectiveness.</div>', unsafe_allow_html=True)
 
 answers = {}
 org_type = st.selectbox(
@@ -313,7 +315,7 @@ if run:
         verdict_color = "#10B981"
         verdict_bg = "#064E3B"
         verdict_border = "#10B981"
-        verdict_desc = "Your governance posture is strong. You are ready to proceed with structured AI deployment with ongoing monitoring."
+        verdict_desc = "The selected fictional responses produce a high self-assessment score. This does not verify controls or approve an AI deployment."
     elif overall >= 60:
         verdict = "MODERATE — GAPS EXIST"
         verdict_color = "#F59E0B"
@@ -500,7 +502,7 @@ Be specific to healthcare and their organization type. Use plain language. No ja
     st.markdown("""
     <div class="disclaimer">
     ⚠️ This assessment is for educational and portfolio demonstration purposes only. Results are not legal or compliance advice.
-    No PHI or confidential organizational data is collected or stored. All responses are processed in-session only.
+    Use fictional responses only. When configured, organization type, questionnaire answers, scores, and verdict are sent to Anthropic for a recommendation. The code does not implement application-level answer storage; hosting logs, telemetry, provider retention, and deployment configuration require separate review.
     </div>
     """, unsafe_allow_html=True)
 
